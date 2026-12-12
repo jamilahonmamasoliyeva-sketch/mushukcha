@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mushukcha Shaharda - Quvnoq Sarguzasht O'yini</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <!-- Yuqori panel (HUD) -->
+    <div id="hud" class="hidden">
+        <div class="hud-top">
+            <div class="stat-pill">
+                <span class="label">BALIQLAR:</span>
+                <span id="fish-val" class="gold">0</span>
+            </div>
+            <div class="stat-pill">
+                <span class="label">BALL:</span>
+                <span id="score-val" class="accent">0</span>
+            </div>
+            <div class="stat-pill">
+                <span class="label">VAQT:</span>
+                <span id="timer-val">60.0s</span>
+            </div>
+        </div>
+
+        <!-- Mobil sensor tugmalari -->
+        <div id="mobile-controls">
+            <div class="m-group">
+                <button id="btn-left" class="m-btn">◀</button>
+                <button id="btn-right" class="m-btn">▶</button>
+            </div>
+            <div class="m-group">
+                <button id="btn-jump" class="m-btn m-jump">Sakrab o'tish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bosh menyu -->
+    <div id="start-screen" class="overlay">
+        <div class="panel">
+            <h1 class="game-title">MUSHUKCHA <span>SHAHARDA</span></h1>
+            <p class="subtitle">Quvnoq mushuk bilan shahar bo'ylab yuguring, baliq yig'ing va to'siqlardan sakrang!</p>
+            <p class="best-line">Eng yuqori ball: <strong id="best-score-start">0</strong></p>
+
+            <div class="guide-box">
+                <div><strong>⬅️ ➡️ / A D</strong> — Chapga va o'ngga burilish</div>
+                <div><strong>⬆️ / W / Space</strong> — To'siqlar ustidan sakrash</div>
+                <div><strong>🐟 Baliqlar</strong> — Qo'shimcha ball beradi</div>
+                <div><strong>📦 Quti va skameykalar</strong> — Ustidan sakrab o'ting!</div>
+            </div>
+
+            <button id="start-btn" class="btn-primary">O'yinni boshlash</button>
+        </div>
+    </div>
+
+    <!-- O'yin tugash oynasi -->
+    <div id="gameover-screen" class="overlay hidden">
+        <div class="panel">
+            <h2 class="over-title">VAQT TUGADI!</h2>
+            <div class="summary-box">
+                <div class="s-row"><span>Yig'ilgan baliqlar:</span> <strong id="final-fish" class="gold">0</strong></div>
+                <div class="s-row"><span>Jami ball:</span> <strong id="final-score" class="accent">0</strong></div>
+                <div class="s-row"><span>Rekord ball:</span> <strong id="best-score-end">0</strong></div>
+            </div>
+            <button id="restart-btn" class="btn-primary">Qayta o'ynash</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
